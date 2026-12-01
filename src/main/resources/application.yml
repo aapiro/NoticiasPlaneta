@@ -1,3 +1,9 @@
+server:
+  # Detras de Traefik (Dokploy) o Caddy el esquema real viaja en X-Forwarded-Proto.
+  # Sin esto, Spring construye las redirecciones con http:// y el visitante da un
+  # salto extra http -> https en cada redirect.
+  forward-headers-strategy: framework
+
 spring:
   application:
     name: noticiasplaneta

@@ -2,6 +2,7 @@ package com.noticiasplaneta.web.adapter.in;
 
 import com.noticiasplaneta.media.application.port.in.ListArticleMediaUseCase;
 import com.noticiasplaneta.news.application.port.in.ArticleText;
+import com.noticiasplaneta.news.application.port.in.GetArticleOriginUseCase;
 import com.noticiasplaneta.news.application.port.in.GetArticleSourcesUseCase;
 import com.noticiasplaneta.news.application.port.in.GetPublishedArticleUseCase;
 import com.noticiasplaneta.news.application.port.in.PublishedArticle;
@@ -40,14 +41,16 @@ class ArticlePageController {
     private final GetPublishedArticleUseCase articles;
     private final ListArticleMediaUseCase medios;
     private final GetArticleSourcesUseCase fuentes;
+    private final GetArticleOriginUseCase origen;
     private final String baseUrl;
 
     ArticlePageController(GetPublishedArticleUseCase articles, ListArticleMediaUseCase medios,
-                          GetArticleSourcesUseCase fuentes,
+                          GetArticleSourcesUseCase fuentes, GetArticleOriginUseCase origen,
                           @Value("${noticias.base-url:https://localhost}") String baseUrl) {
         this.articles = articles;
         this.medios = medios;
         this.fuentes = fuentes;
+        this.origen = origen;
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
     }
 
@@ -68,6 +71,7 @@ class ArticlePageController {
             mav.addObject("texto", texto);
             mav.addObject("medios", medios.of(article.id()));
             mav.addObject("fuentes", fuentes.get(article.id()));
+            mav.addObject("origen", origen.de(article.id()).orElse(null));
             mav.addObject("descripcion", descripcion);
             mav.addObject("jsonLd", jsonLd(article, url, descripcion));
             return mav;

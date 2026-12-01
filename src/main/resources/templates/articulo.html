@@ -37,6 +37,22 @@
         </figure>
 
         <p class="entradilla" th:text="${texto.body()}">Texto</p>
+
+        <!-- El portal no guarda el texto completo de otros medios: guarda el resumen
+             que publica su RSS. Decirlo y enlazar al original es lo mínimo. -->
+        <div class="origen" th:if="${origen != null}">
+            <p class="meta">
+                Esto es el <strong>resumen</strong> que publica
+                <strong th:text="${origen.medio()}">el medio</strong>. La noticia completa
+                está en su web.
+            </p>
+            <p>
+                <a class="boton-origen" th:href="${origen.url()}"
+                   rel="noopener nofollow" target="_blank">
+                    Leer la noticia completa en <span th:text="${origen.medio()}">el medio</span> →
+                </a>
+            </p>
+        </div>
     </div>
 
     <script type="application/ld+json" th:if="${jsonLd != null}" th:utext="${jsonLd}"></script>

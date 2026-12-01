@@ -119,6 +119,13 @@
         .cuerpo-articulo p { font-size: 17px; line-height: 28px; color: var(--text-2); }
         /* pre-line respeta los saltos del feed sin partir por letras sueltas */
         .cuerpo-articulo p.entradilla { white-space: pre-line; }
+        /* El resumen es corto por naturaleza: el RSS no trae el texto completo.
+           El boton al original no es un adorno, es la salida. */
+        .origen { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+        .boton-origen { display: inline-block; padding: .55rem .95rem; border: 1px solid var(--acento);
+                        border-radius: 6px; color: var(--acento); font-weight: 600;
+                        text-decoration: none; }
+        .boton-origen:hover { background: var(--acento); color: #fff; }
         figure, .foto { margin: 1.5rem 0; }
         figure img, .foto img { width: 100%; height: auto; max-height: 520px;
                                 object-fit: cover; border-radius: var(--r); display: block; }

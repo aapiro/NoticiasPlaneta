@@ -34,6 +34,14 @@ class SectionPageController {
         this.secciones = secciones;
     }
 
+    @GetMapping("/seccion/{slug}/")
+    String conBarra(@PathVariable String slug) {
+        // Mucha gente (y muchos enlaces viejos) acaban con la barra final. Sin esto
+        // la respuesta es un 404 de Spring, que en algunos navegadores se descarga
+        // en vez de mostrarse.
+        return "redirect:/seccion/" + slug;
+    }
+
     @GetMapping("/seccion/{slug}")
     String seccion(@PathVariable String slug,
                    @RequestParam(name = "pagina", defaultValue = "1") int pagina,
